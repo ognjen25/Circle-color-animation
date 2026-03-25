@@ -1,0 +1,74 @@
+body {
+    background-color: #050210;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.circle {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(5deg, #fb5dad, #55fb9f, #b97aff) ;
+    border-radius: 100%;
+    position: relative;
+    animation: rotate 1.2s linear infinite;
+    transition: width 2s ease;
+    box-shadow: 
+    0 36px 40px -8px rgba(251, 93, 173, 0.3), 
+    0 -36px 40px -8px rgba(185, 122, 255, 0.3),
+
+    37px 0 40px -15px rgba(85, 251, 159, 0.2), 
+    -37px 0 40px -15px rgba(85, 251, 159, 0.2);
+}
+
+.circle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 355px;
+    height: 355px;
+    border-radius: 100%;
+    background-color: black;
+    
+}
+
+.circle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px;
+    height: 90px;
+    border-radius: 100%;
+    background-color: rgba(17, 18, 31, 0.664);
+    animation: inner-circle 1.5s infinite ease-out;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes inner-circle {
+    0% {
+        width: 90px;
+        height: 90px;
+        opacity: 1;
+    }
+
+    100% {
+        width: 355px;
+        height: 355px;
+        opacity: 0;
+    }
+}
